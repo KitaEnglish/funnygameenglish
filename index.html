@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kita English | Learn English Through Games</title>
+
+<style>
+
+/* =====================================================
+   KITA ENGLISH
+   Child-friendly English learning website
+   No external fonts - stable on GitHub Pages
+===================================================== */
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f4faf7;
+    color:#21483a;
+    line-height:1.5;
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.header{
+    height:78px;
+    background:#14523e;
+    color:white;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 24px;
+
+    position:sticky;
+    top:0;
+    z-index:1000;
+
+    box-shadow:0 5px 18px rgba(0,0,0,.12);
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo{
+    width:52px;
+    height:52px;
+
+    background:#fff3c7;
+    color:#14523e;
+
+    border-radius:50%;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:18px;
+    font-weight:800;
+
+    border:3px solid white;
+}
+
+.brand-text h1{
+    font-family:"Trebuchet MS",Arial,sans-serif;
+    font-size:23px;
+    font-weight:800;
+    line-height:1.1;
+}
+
+.brand-text p{
+    font-size:12px;
+    color:#d9eee5;
+    margin-top:3px;
+}
+
+.header-actions{
+    display:flex;
+    align-items:center;
+    gap:9px;
+}
+
+.circle-btn{
+    width:40px;
+    height:40px;
+
+    border-radius:50%;
+
+    border:1px solid rgba(255,255,255,.45);
+
+    background:transparent;
+    color:white;
+
+    font-size:18px;
+
+    cursor:pointer;
+}
+
+.circle-btn:hover{
+    background:rgba(255,255,255,.12);
+}
+
+.login-btn{
+    border:0;
+
+    background:#fff2c6;
+    color:#14523e;
+
+    border-radius:30px;
+
+    padding:12px 18px;
+
+    font-weight:800;
+
+    cursor:pointer;
+}
+
+.login-btn:hover{
+    transform:translateY(-1px);
+}
+
+/* =====================================================
+   LAYOUT
+===================================================== */
+
+.layout{
+    display:flex;
+    min-height:calc(100vh - 78px);
+}
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+.sidebar{
+    width:260px;
+
+    background:#164f3d;
+    color:white;
+
+    padding:18px 11px;
+
+    flex-shrink:0;
+
+    position:sticky;
+    top:78px;
+
+    height:calc(100vh - 78px);
+
+    overflow-y:auto;
+}
+
+.sidebar-title{
+    font-size:14px;
+    font-weight:800;
+
+    margin:5px 9px 13px;
+}
+
+.menu-group{
+    margin-bottom:9px;
+}
+
+.menu-heading{
+    width:100%;
+
+    border:0;
+
+    background:rgba(255,255,255,.09);
+
+    color:white;
+
+    padding:12px;
+
+    border-radius:13px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    font-weight:800;
+
+    cursor:pointer;
+
+    text-align:left;
+}
+
+.menu-heading:hover{
+    background:rgba(255,255,255,.16);
+}
+
+.menu-list{
+    padding:5px 0 4px 8px;
+}
+
+.menu-item{
+    width:100%;
+
+    border:0;
+
+    background:transparent;
+
+    color:#e8f4ef;
+
+    text-align:left;
+
+    padding:9px 10px;
+
+    border-radius:10px;
+
+    font-weight:700;
+
+    font-size:14px;
+
+    cursor:pointer;
+}
+
+.menu-item:hover,
+.menu-item.active{
+    background:white;
+    color:#14523e;
+}
+
+.sidebar-progress{
+    margin-top:20px;
+
+    padding:14px;
+
+    background:rgba(255,255,255,.09);
+
+    border-radius:17px;
+}
+
+.progress-header{
+    display:flex;
+    justify-content:space-between;
+
+    font-size:12px;
+    font-weight:700;
+
+    margin-bottom:8px;
+}
+
+.progress-bar{
+    height:8px;
+
+    background:#dce9e4;
+
+    border-radius:20px;
+
+    overflow:hidden;
+}
+
+.progress-bar span{
+    display:block;
+
+    width:35%;
+    height:100%;
+
+    background:#ffd44f;
+
+    border-radius:20px;
+}
+
+/* =====================================================
+   MAIN
+===================================================== */
+
+.main{
+    flex:1;
+
+    padding:25px;
+
+    min-width:0;
+}
+
+.mobile-menu{
+    display:none;
+
+    border:0;
+
+    background:white;
+
+    color:#14523e;
+
+    padding:10px 15px;
+
+    border-radius:12px;
+
+    font-weight:800;
+
+    margin-bottom:15px;
+
+    cursor:pointer;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.07);
+}
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.hero{
+    position:relative;
+
+    overflow:hidden;
+
+    min-height:330px;
+
+    border-radius:30px;
+
+    padding:42px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #dff7eb 0%,
+            #fff2bf 100%
+        );
+
+    box-shadow:0 12px 30px rgba(31,80,62,.10);
+}
+
+.hero-content{
+    position:relative;
+    z-index:3;
+
+    max-width:680px;
+}
+
+.hero-label{
+    display:inline-block;
+
+    background:white;
+
+    color:#14523e;
+
+    padding:7px 13px;
+
+    border-radius:30px;
+
+    font-size:12px;
+
+    font-weight:800;
+
+    box-shadow:0 4px 12px rgba(0,0,0,.06);
+}
+
+.hero h2{
+    font-family:"Trebuchet MS",Arial,sans-serif;
+
+    font-size:44px;
+
+    line-height:1.08;
+
+    margin:15px 0 10px;
+
+    color:#174d3b;
+}
+
+.hero p{
+    color:#587369;
+
+    font-size:17px;
+
+    max-width:620px;
+}
+
+.hero-buttons{
+    display:flex;
+
+    gap:10px;
+
+    margin-top:23px;
+
+    flex-wrap:wrap;
+}
+
+.primary-btn,
+.secondary-btn{
+    border:0;
+
+    border-radius:14px;
+
+    padding:13px 19px;
+
+    font-weight:800;
+
+    cursor:pointer;
+}
+
+.primary-btn{
+    background:#14523e;
+    color:white;
+}
+
+.primary-btn:hover{
+    background:#0e3e2e;
+}
+
+.secondary-btn{
+    background:white;
+    color:#14523e;
+}
+
+.hero-character{
+    position:absolute;
+
+    right:55px;
+    bottom:10px;
+
+    font-size:145px;
+
+    z-index:2;
+
+    filter:drop-shadow(0 8px 5px rgba(0,0,0,.08));
+}
+
+.cloud{
+    position:absolute;
+
+    font-size:55px;
+
+    opacity:.5;
+}
+
+.cloud.one{
+    top:22px;
+    right:330px;
+}
+
+.cloud.two{
+    top:80px;
+    right:25px;
+}
+
+/* =====================================================
+   SECTION
+===================================================== */
+
+.section-title{
+    font-family:"Trebuchet MS",Arial,sans-serif;
+
+    font-size:28px;
+
+    color:#174d3b;
+
+    margin:30px 0 15px;
+}
+
+/* =====================================================
+   TOPIC CARDS
+===================================================== */
+
+.topic-grid{
+    display:grid;
+
+    grid-template-columns:
+        repeat(auto-fit,minmax(180px,1fr));
+
+    gap:16px;
+}
+
+.topic-card{
+    background:white;
+
+    border-radius:22px;
+
+    padding:14px;
+
+    box-shadow:0 8px 25px rgba(35,90,65,.08);
+
+    border:1px solid #e9f1ed;
+
+    transition:.2s;
+
+    cursor:pointer;
+}
+
+.topic-card:hover{
+    transform:translateY(-5px);
+
+    box-shadow:
+        0 15px 30px rgba(35,90,65,.14);
+}
+
+.topic-image{
+    height:110px;
+
+    border-radius:17px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    font-size:64px;
+}
+
+.topic-card h3{
+    font-family:"Trebuchet MS",Arial,sans-serif;
+
+    font-size:20px;
+
+    margin-top:11px;
+}
+
+.topic-card p{
+    color:#71847c;
+
+    font-size:13px;
+
+    margin-top:3px;
+}
+
+.topic-btn{
+    width:100%;
+
+    margin-top:12px;
+
+    border:0;
+
+    background:#eaf7f1;
+
+    color:#14523e;
+
+    border-radius:11px;
+
+    padding:9px;
+
+    font-weight:800;
+
+    cursor:pointer;
+}
+
+.topic-btn:hover{
+    background:#d9eee5;
+}
+
+/* =====================================================
+   LEARNING ZONE
+===================================================== */
+
+.learning-grid{
+    display:grid;
+
+    grid-template-columns:
+        repeat(auto-fit,minmax(220px,1fr));
+
+    gap:15px;
+}
+
+.learning-card{
+    background:white;
+
+    border-radius:20px;
+
+    padding:18px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    box-shadow:0 8px 25px rgba(35,90,65,.08);
+
+    transition:.2s;
+
+    cursor:pointer;
+}
+
+.learning-card:hover{
+    transform:translateY(-4px);
+}
+
+.learning-icon{
+    width:60px;
+    height:60px;
+
+    flex-shrink:0;
+
+    background:#fff2c6;
+
+    border-radius:17px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    font-size:31px;
+}
+
+.learning-card h3{
+    font-family:"Trebuchet MS",Arial,sans-serif;
+
+    font-size:19px;
+}
+
+.learning-card p{
+    color:#71847c;
+
+    font-size:13px;
+}
+
+/* =====================================================
+   WELCOME STRIP
+===================================================== */
+
+.welcome-strip{
+    margin-top:25px;
+
+    background:white;
+
+    border-radius:22px;
+
+    padding:20px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:20px;
+
+    box-shadow:0 8px 25px rgba(35,90,65,.08);
+}
+
+.welcome-text h3{
+    font-family:"Trebuchet MS",Arial,sans-serif;
+
+    font-size:22px;
+}
+
+.welcome-text p{
+    color:#71847c;
+
+    font-size:13px;
+}
+
+.stars{
+    font-size:35px;
+    white-space:nowrap;
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.footer{
+    text-align:center;
+
+    padding:30px 0 10px;
+
+    color:#81938c;
+
+    font-size:13px;
+}
+
+/* =====================================================
+   LOGIN MODAL
+===================================================== */
+
+.modal{
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(10,35,27,.58);
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    padding:20px;
+
+    z-index:5000;
+}
+
+.modal.hidden{
+    display:none;
+}
+
+.login-box{
+    width:min(420px,100%);
+
+    background:white;
+
+    border-radius:28px;
+
+    padding:30px;
+
+    position:relative;
+
+    box-shadow:
+        0 25px 70px rgba(0,0,0,.22);
+
+    text-align:center;
+}
+
+.close-modal{
+    position:absolute;
+
+    top:12px;
+    right:12px;
+
+    width:35px;
+    height:35px;
+
+    border:0;
+
+    border-radius:50%;
+
+    background:#f1f5f3;
+
+    cursor:pointer;
+
+    font-weight:800;
+}
+
+.login-avatar{
+    font-size:58px;
+}
+
+.login-box h2{
+    font-family:"Trebuchet MS",Arial,sans-serif;
+
+    color:#14523e;
+
+    font-size:28px;
+
+    margin-top:5px;
+}
+
+.login-box p{
+    color:#71847c;
+
+    margin:5px 0 20px;
+}
+
+.login-box label{
+    display:block;
+
+    text-align:left;
+
+    font-size:13px;
+
+    font-weight:800;
+
+    margin:12px 0 5px;
+}
+
+.login-box input{
+    width:100%;
+
+    border:2px solid #e2eee8;
+
+    border-radius:12px;
+
+    padding:12px;
+
+    outline:none;
+}
+
+.login-box input:focus{
+    border-color:#79c9a7;
+}
+
+.login-submit{
+    width:100%;
+
+    border:0;
+
+    background:#14523e;
+
+    color:white;
+
+    border-radius:13px;
+
+    padding:13px;
+
+    margin-top:18px;
+
+    font-weight:800;
+
+    cursor:pointer;
+}
+
+.login-note{
+    display:block;
+
+    color:#8a9993;
+
+    font-size:11px;
+
+    margin-top:12px;
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:850px){
+
+    .header{
+        height:70px;
+
+        padding:0 12px;
+    }
+
+    .brand-text h1{
+        font-size:19px;
+    }
+
+    .brand-text p{
+        display:none;
+    }
+
+    .circle-btn{
+        display:none;
+    }
+
+    .login-btn{
+        padding:9px 12px;
+
+        font-size:12px;
+    }
+
+    .sidebar{
+        position:fixed;
+
+        left:-280px;
+
+        top:70px;
+
+        bottom:0;
+
+        height:calc(100vh - 70px);
+
+        z-index:2000;
+
+        transition:.25s;
+    }
+
+    .sidebar.show{
+        left:0;
+    }
+
+    .mobile-menu{
+        display:block;
+    }
+
+    .main{
+        padding:15px;
+    }
+
+    .hero{
+        padding:28px 23px;
+
+        min-height:360px;
+    }
+
+    .hero h2{
+        font-size:34px;
+    }
+
+    .hero p{
+        font-size:15px;
+    }
+
+    .hero-character{
+        right:10px;
+
+        bottom:5px;
+
+        opacity:.22;
+
+        font-size:120px;
+    }
+
+    .welcome-strip{
+        flex-direction:column;
+
+        align-items:flex-start;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header class="header">
+
+    <div class="brand">
+
+        <div class="logo">
+            KE
+        </div>
+
+        <div class="brand-text">
+
+            <h1>Kita English</h1>
+
+            <p>
+                Learn English Through Games 🌈
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="header-actions">
+
+        <button
+            class="circle-btn"
+            title="Notifications">
+            🔔
+        </button>
+
+        <button
+            class="circle-btn"
+            title="Stars">
+            ⭐
+        </button>
+
+        <button
+            class="login-btn"
+            id="openLogin">
+            👤 Student Login
+        </button>
+
+    </div>
+
+</header>
+
+
+<div class="layout">
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-title">
+        📚 LEARNING MENU
+    </div>
+
+
+    <!-- KIDS -->
+
+    <div class="menu-group">
+
+        <button class="menu-heading">
+
+            🐣 KIDS
+
+            <span>⌄</span>
+
+        </button>
+
+        <div class="menu-list">
+
+            <button class="menu-item active">
+                🏠 Home
+            </button>
+
+            <button class="menu-item">
+                🔤 English
+            </button>
+
+            <button class="menu-item">
+                🔡 Phonics
+            </button>
+
+            <button class="menu-item">
+                🧠 First 100 Words
+            </button>
+
+            <button class="menu-item">
+                🎮 Games
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- TOPICS -->
+
+    <div class="menu-group">
+
+        <button class="menu-heading">
+
+            🎯 TOPICS
+
+            <span>⌄</span>
+
+        </button>
+
+        <div class="menu-list">
+
+            <button class="menu-item">
+                🌈 Colors
+            </button>
+
+            <button class="menu-item">
+                🐮 Animals
+            </button>
+
+            <button class="menu-item">
+                👨‍👩‍👧 Family
+            </button>
+
+            <button class="menu-item">
+                🍎 Food
+            </button>
+
+            <button class="menu-item">
+                🏫 School
+            </button>
+
+            <button class="menu-item">
+                🖐️ Body Parts
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- GRADES -->
+
+    <div class="menu-group">
+
+        <button class="menu-heading">
+
+            📘 GRADES
+
+            <span>⌄</span>
+
+        </button>
+
+        <div class="menu-list">
+
+            <button class="menu-item">
+                🟩 Grade 1
+            </button>
+
+            <button class="menu-item">
+                🟧 Grade 2
+            </button>
+
+            <button class="menu-item">
+                🟥 Grade 3
+            </button>
+
+            <button class="menu-item">
+                🟦 Grade 4
+            </button>
+
+            <button class="menu-item">
+                🟨 Grade 5
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- SKILLS -->
+
+    <div class="menu-group">
+
+        <button class="menu-heading">
+
+            🎓 SKILLS
+
+            <span>⌄</span>
+
+        </button>
+
+        <div class="menu-list">
+
+            <button class="menu-item">
+                🎧 Listening
+            </button>
+
+            <button class="menu-item">
+                🗣️ Speaking
+            </button>
+
+            <button class="menu-item">
+                📖 Reading
+            </button>
+
+            <button class="menu-item">
+                ✏️ Writing
+            </button>
+
+            <button class="menu-item">
+                📝 Quiz & Test
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- PROGRESS -->
+
+    <div class="sidebar-progress">
+
+        <div class="progress-header">
+
+            <span>
+                ⭐ Today's Progress
+            </span>
+
+            <strong>
+                35%
+            </strong>
+
+        </div>
+
+        <div class="progress-bar">
+
+            <span></span>
+
+        </div>
+
+    </div>
+
+</aside>
+
+
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+<main class="main">
+
+
+<button
+    class="mobile-menu"
+    id="mobileMenu">
+    ☰ Learning Menu
+</button>
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero">
+
+    <div class="cloud one">
+        ☁️
+    </div>
+
+    <div class="cloud two">
+        ☁️
+    </div>
+
+
+    <div class="hero-content">
+
+        <span class="hero-label">
+            🌟 LEARN EVERY DAY
+        </span>
+
+
+        <h2>
+            Hello, Little Learner! 👋
+        </h2>
+
+
+        <p>
+
+            Welcome to Kita English!
+
+            Learn English through pictures,
+            sounds, stories, games and fun
+            activities.
+
+        </p>
+
+
+        <div class="hero-buttons">
+
+            <button class="primary-btn">
+                🚀 Start Learning
+            </button>
+
+            <button class="secondary-btn">
+                🎮 Play Games
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-character">
+        🐰
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     TOPICS
+===================================================== -->
+
+<h2 class="section-title">
+    🎯 Explore Topics
+</h2>
+
+
+<div class="topic-grid">
+
+
+    <div class="topic-card">
+
+        <div
+            class="topic-image"
+            style="background:#fff1b8">
+
+            🌈
+
+        </div>
+
+        <h3>
+            Colors
+        </h3>
+
+        <p>
+            Red, blue, yellow and more.
+        </p>
+
+        <button class="topic-btn">
+            Learn Now →
+        </button>
+
+    </div>
+
+
+    <div class="topic-card">
+
+        <div
+            class="topic-image"
+            style="background:#dff5df">
+
+            🐮
+
+        </div>
+
+        <h3>
+            Animals
+        </h3>
+
+        <p>
+            Meet farm and wild animals.
+        </p>
+
+        <button class="topic-btn">
+            Learn Now →
+        </button>
+
+    </div>
+
+
+    <div class="topic-card">
+
+        <div
+            class="topic-image"
+            style="background:#ffe0eb">
+
+            👨‍👩‍👧
+
+        </div>
+
+        <h3>
+            Family
+        </h3>
+
+        <p>
+            Mom, dad, brother and sister.
+        </p>
+
+        <button class="topic-btn">
+            Learn Now →
+        </button>
+
+    </div>
+
+
+    <div class="topic-card">
+
+        <div
+            class="topic-image"
+            style="background:#ffe4c8">
+
+            🍎
+
+        </div>
+
+        <h3>
+            Food
+        </h3>
+
+        <p>
+            Learn yummy food words.
+        </p>
+
+        <button class="topic-btn">
+            Learn Now →
+        </button>
+
+    </div>
+
+
+    <div class="topic-card">
+
+        <div
+            class="topic-image"
+            style="background:#dff0ff">
+
+            🏫
+
+        </div>
+
+        <h3>
+            School
+        </h3>
+
+        <p>
+            Learn school things.
+        </p>
+
+        <button class="topic-btn">
+            Learn Now →
+        </button>
+
+    </div>
+
+
+    <div class="topic-card">
+
+        <div
+            class="topic-image"
+            style="background:#eadfff">
+
+            🖐️
+
+        </div>
+
+        <h3>
+            Body Parts
+        </h3>
+
+        <p>
+            Head, eyes, ears and more.
+        </p>
+
+        <button class="topic-btn">
+            Learn Now →
+        </button>
+
+    </div>
+
+
+</div>
+
+
+<!-- =====================================================
+     LEARNING ZONE
+===================================================== -->
+
+<h2 class="section-title">
+    🎮 Learning Zone
+</h2>
+
+
+<div class="learning-grid">
+
+
+    <div class="learning-card">
+
+        <div class="learning-icon">
+            📚
+        </div>
+
+        <div>
+
+            <h3>
+                Vocabulary
+            </h3>
+
+            <p>
+                Learn new words with pictures.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="learning-card">
+
+        <div class="learning-icon">
+            🎧
+        </div>
+
+        <div>
+
+            <h3>
+                Listening
+            </h3>
+
+            <p>
+                Listen and choose the answer.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="learning-card">
+
+        <div class="learning-icon">
+            🗣️
+        </div>
+
+        <div>
+
+            <h3>
+                Speaking
+            </h3>
+
+            <p>
+                Practice speaking English.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="learning-card">
+
+        <div class="learning-icon">
+            🎮
+        </div>
+
+        <div>
+
+            <h3>
+                Wordwall Games
+            </h3>
+
+            <p>
+                Learn English by playing.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="learning-card">
+
+        <div class="learning-icon">
+            📝
+        </div>
+
+        <div>
+
+            <h3>
+                Quiz & Test
+            </h3>
+
+            <p>
+                Check what you have learned.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="learning-card">
+
+        <div class="learning-icon">
+            🏆
+        </div>
+
+        <div>
+
+            <h3>
+                My Progress
+            </h3>
+
+            <p>
+                See your learning progress.
+            </p>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+<!-- =====================================================
+     WELCOME STRIP
+===================================================== -->
+
+<div class="welcome-strip">
+
+    <div class="welcome-text">
+
+        <h3>
+            🌟 Great job, Little Learner!
+        </h3>
+
+        <p>
+            Keep learning and collect more stars.
+        </p>
+
+    </div>
+
+    <div class="stars">
+        ⭐ ⭐ ⭐ ⭐ ⭐
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<div class="footer">
+
+    🌈 Kita English · Learn English and have fun! 🐰
+
+</div>
+
+
+</main>
+
+</div>
+
+
+<!-- =====================================================
+     LOGIN MODAL
+===================================================== -->
+
+<div
+    class="modal hidden"
+    id="loginModal">
+
+    <div class="login-box">
+
+        <button
+            class="close-modal"
+            id="closeLogin">
+            ✕
+        </button>
+
+
+        <div class="login-avatar">
+            👧
+        </div>
+
+
+        <h2>
+            Welcome Back! 👋
+        </h2>
+
+
+        <p>
+            Log in to continue learning.
+        </p>
+
+
+        <label>
+            Username
+        </label>
+
+        <input
+            type="text"
+            placeholder="Enter your username"
+            id="username">
+
+
+        <label>
+            Password
+        </label>
+
+        <input
+            type="password"
+            placeholder="Enter your password"
+            id="password">
+
+
+        <button
+            class="login-submit"
+            id="loginSubmit">
+
+            🔐 Login
+
+        </button>
+
+
+        <small class="login-note">
+
+            Student accounts will be connected
+            to a secure database later.
+
+        </small>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   SIDEBAR DROPDOWN
+===================================================== */
+
+const menuHeadings =
+document.querySelectorAll(".menu-heading");
+
+menuHeadings.forEach(function(button){
+
+    button.addEventListener("click",function(){
+
+        const list =
+        this.nextElementSibling;
+
+        if(
+            list.style.display === "none"
+        ){
+
+            list.style.display = "block";
+
+        }else{
+
+            list.style.display = "none";
+
+        }
+
+    });
+
+});
+
+
+/* =====================================================
+   MOBILE MENU
+===================================================== */
+
+const mobileMenu =
+document.getElementById("mobileMenu");
+
+const sidebar =
+document.getElementById("sidebar");
+
+mobileMenu.addEventListener(
+    "click",
+    function(){
+
+        sidebar.classList.toggle("show");
+
+    }
+);
+
+
+/* =====================================================
+   LOGIN MODAL
+===================================================== */
+
+const loginModal =
+document.getElementById("loginModal");
+
+const openLogin =
+document.getElementById("openLogin");
+
+const closeLogin =
+document.getElementById("closeLogin");
+
+const loginSubmit =
+document.getElementById("loginSubmit");
+
+
+openLogin.addEventListener(
+    "click",
+    function(){
+
+        loginModal.classList.remove("hidden");
+
+    }
+);
+
+
+closeLogin.addEventListener(
+    "click",
+    function(){
+
+        loginModal.classList.add("hidden");
+
+    }
+);
+
+
+loginModal.addEventListener(
+    "click",
+    function(event){
+
+        if(event.target === loginModal){
+
+            loginModal.classList.add("hidden");
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   DEMO LOGIN
+===================================================== */
+
+loginSubmit.addEventListener(
+    "click",
+    function(){
+
+        const username =
+        document.getElementById("username").value.trim();
+
+        if(username === ""){
+
+            alert(
+                "Please enter your username."
+            );
+
+            return;
+
+        }
+
+        alert(
+            "Welcome, " +
+            username +
+            "! 🎉\n\n" +
+            "Student login will be connected " +
+            "to the real account system later."
+        );
+
+    }
+);
+
+</script>
+
+
+</body>
+</html>
